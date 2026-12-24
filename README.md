@@ -29,7 +29,7 @@
 
 Explore the design and functionality of Bag Store through the following previews.
 
-> Add your project screenshots to `docs/screenshots/` and use the filenames shown below.
+
 
 ### Homepage
 
