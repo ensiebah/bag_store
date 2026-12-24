@@ -43,17 +43,17 @@ Explore the design and functionality of Bag Store through the following previews
 |:---:|:---:|
 | ![Product Catalog](docs/screenshots/product-catalog.png) | ![Product Details](docs/screenshots/product-details.png) |
 
-| Shopping Cart | Checkout |
+| Category Management |Sign Up Page |
 |:---:|:---:|
 | ![Shopping Cart](docs/screenshots/cart.png) | ![Checkout](docs/screenshots/checkout.png) |
 
-### Customization & Personalization
+### Admin Dashboard
 
-| Bag Customizer | Wishlist |
+| Enter Discount Code | Add Product |
 |:---:|:---:|
 | ![Bag Customizer](docs/screenshots/customizer.png) | ![Wishlist](docs/screenshots/wishlist.png) |
 
-### Admin Dashboard
+
 
 <p align="center">
   <img src="docs/screenshots/admin-dashboard.png" alt="Admin Dashboard" width="95%" />
