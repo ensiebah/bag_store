@@ -40,7 +40,7 @@ Explore the design and functionality of Bag Store through the following previews
 ### Shopping Experience
 
 | Product Catalog | Product Details |
-|:---------------:|:---------------:|
+|:------------:|:---------------:|
 | ![Product Catalog](docs/screenshots/product-catalog.png) | ![Product Details](docs/screenshots/product-details.png) |
 
 | **Category Management** | **Sign Up Page** |
