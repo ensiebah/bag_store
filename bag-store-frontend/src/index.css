@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+:root {
+  --cream: #faf6f0;
+  --ivory: #f7f1e8;
+  --sand: #ebe3d6;
+  --beige: #d9cdb8;
+  --camel: #c4a574;
+  --caramel: #a67c52;
+  --taupe: #8a7e6e;
+  --espresso: #3d3429;
+  --chocolate: #2a231c;
+  --muted-green: #6b7a68;
+  --muted-blue: #6a7580;
+  --burgundy: #6e3f42;
+}
+
+body {
+  @apply antialiased text-stone-900;
+  font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Arial, sans-serif;
+  direction: rtl;
+  background-color: var(--cream);
+  /* Atmospheric base — soft sand gradient, barely visible */
+  background-image:
+    radial-gradient(ellipse 120% 80% at 10% 0%, rgba(255, 248, 235, 0.9) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 60% at 90% 100%, rgba(196, 165, 116, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #faf6f0 0%, #f5efe6 45%, #f0e9de 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Faint grain + sparse star-like specks (extremely low contrast) */
+body::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(42, 35, 28, 0.12), transparent),
+    radial-gradient(1px 1px at 78% 22%, rgba(42, 35, 28, 0.1), transparent),
+    radial-gradient(1.2px 1.2px at 45% 70%, rgba(42, 35, 28, 0.08), transparent),
+    radial-gradient(1px 1px at 88% 55%, rgba(42, 35, 28, 0.09), transparent),
+    radial-gradient(1px 1px at 30% 88%, rgba(42, 35, 28, 0.07), transparent),
+    radial-gradient(1.5px 1.5px at 62% 12%, rgba(255, 255, 255, 0.25), transparent),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: auto, auto, auto, auto, auto, auto, 180px 180px;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Soft dune curve at bottom of hero-like areas — abstract only */
+.atmosphere-dune {
+  position: relative;
+}
+.atmosphere-dune::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 48px;
+  background: radial-gradient(ellipse 100% 100% at 50% 100%, rgba(232, 223, 211, 0.45) 0%, transparent 70%);
+  opacity: 0.6;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-full bg-[#2a231c] px-7 py-3 text-sm font-medium text-[#faf6f0] transition hover:bg-[#3d3429] active:scale-[0.98];
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-full border border-stone-300/80 bg-white/70 px-7 py-3 text-sm font-medium text-stone-800 backdrop-blur-sm transition hover:bg-white active:scale-[0.98];
+}
+
+.product-card {
+  @apply relative flex flex-col overflow-hidden rounded-2xl bg-white/90 shadow-[0_2px_24px_rgba(42,35,28,0.04)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(42,35,28,0.10)] active:translate-y-0 active:scale-[0.99];
+}
+
+/* هر عنصری که بخواهد با کلیک/هاور «زنده» واکنش نشان دهد */
+.tap-pop {
+  @apply transition-transform duration-300 ease-out hover:scale-110 active:scale-95;
+}
+
+/* برای کاربرانی که کاهش حرکت را فعال کرده‌اند، همه‌ی این افکت‌ها خاموش */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.input-soft {
+  @apply w-full rounded-xl border border-stone-200/90 bg-white/80 px-4 py-2.5 text-sm text-stone-800 outline-none transition placeholder:text-stone-400 focus:border-stone-400 focus:ring-1 focus:ring-stone-300/50;
+}
+
+/* Color swatch active ring */
+.swatch-active {
+  box-shadow: 0 0 0 2px #faf6f0, 0 0 0 3.5px #2a231c;
+}
+
+/* Drawer overlay + panel */
+.filter-overlay {
+  @apply fixed inset-0 z-40 bg-[#2a231c]/25 backdrop-blur-[2px] transition-opacity;
+}
+.filter-drawer {
+  @apply fixed top-0 bottom-0 z-50 flex w-full max-w-md flex-col bg-[#faf6f0] shadow-[-8px_0_40px_rgba(42,35,28,0.12)] transition-transform duration-300 ease-out;
+  right: 0; /* physical right — end side in LTR; in RTL still right edge */
+}
+
+.filter-chip {
+  @apply rounded-full border border-stone-200 bg-white/80 px-3.5 py-1.5 text-xs font-medium text-stone-700 transition hover:border-stone-400;
+}
+.filter-chip-active {
+  @apply border-[#2a231c] bg-[#2a231c] text-[#faf6f0];
+}
+
+.section-label {
+  @apply mb-3 text-xs font-semibold tracking-wide text-stone-500;
+}
+
+.section-title {
+  @apply text-2xl font-semibold text-[#2a231c] md:text-3xl;
+}
+
+.section-sub {
+  @apply mt-2 text-sm text-stone-500;
+}

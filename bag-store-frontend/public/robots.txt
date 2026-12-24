@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# صفحات خصوصی که نباید ایندکس شوند
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+Disallow: /profile
+Disallow: /orders
+Disallow: /wishlist
+Disallow: /notifications
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+
+# در صورت داشتن دامنه واقعی، Sitemap را فعال کنید:
+# Sitemap: https://keefmoghadam.ir/sitemap.xml
